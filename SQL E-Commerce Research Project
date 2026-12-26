@@ -1,0 +1,81 @@
+--1. France vs. U.K. Seller Sell-Through Rate: Compared average sell-through rates 
+--(products sold / products listed) between French and U.K. sellers using SQL 
+--(filtering out non-sellers with zero listings) to evaluate marketplace performance after Brexit.
+
+SELECT c3, AVG(c9 * 1.0 / NULLIF(c8, 0)) AS avg_sell_through_rate 
+FROM data
+WHERE c3 IN ('Royaume-Uni', 'France')
+AND c9 > 0
+GROUP BY c3;
+
+-- France Sell-Through = 2.09, U.K. = 2.17. This means, in this timeframe, British sellers had a higher sell-through.data
+--2. Are there more engaged U.K. based users than in France?
+
+WITH average_engagement_fr AS
+(SELECT AVG (c23), ROUND (AVG (c5),0), AVG (c10),c3 as Country
+FROM data 
+WHERE c3 = 'France' 
+AND c20 < 31),
+average_engagement_uk AS
+(SELECT AVG (c23), ROUND (AVG (c5),0), AVG (c10), c3
+FROM data 
+WHERE c3 = 'Royaume-Uni' 
+AND c20 < 31)
+SELECT * 
+FROM average_engagement_fr
+UNION ALL 
+SELECT *
+FROM average_engagement_uk
+
+
+--To consider engagement, I looked at metrics of how long a user has been registered, 
+--how many followers they have, and how fair they are with the product quality
+--I also filtered to ensure that the user has been online within the past month.
+--According to this, the averages in France were higher, so while there are more engaged users
+--In France, their sell-through is lower than in the U.K.
+
+--3. Which indicator of good service out of; quality pass rate, consistency in logging in, 
+--or product abudance leads to higher sales? ( With the constraints of the data, consistency
+--in logging in will be considered as response quality.
+-- The avg for login were 20, avg pass rate was 82, avg product listings was 14.
+--for active users who have sold more than 20 items. 
+
+SELECT ROUND (AVG (c8),0)
+FROM data 
+WHERE c20 < 14 AND c9 > 20;
+
+WITH BEST_SELLER_QUALITY AS 
+(SELECT c8 AS 'ASSORTMENT QUALITY', c9 AS 'SALES', c10 AS 'PRODUCT QUALITY', c20 AS 'SERVICE QUALITY',
+CASE WHEN c10 > 90.0 AND c20 <14 AND c8 = 14 THEN 'STRONG PRODUCT'
+WHEN c8 > 20 AND c20 = 20 AND c10 <= 82 THEN 'STRONG ASSORTMENT'
+WHEN c20 < 14 AND c8 = 14 AND c10 <= 82 THEN 'STRONG ATTENTION'
+ELSE 'NULL' 
+END AS BENEFIT_TYPE
+FROM data )
+SELECT BENEFIT_TYPE, COUNT (*) AS SELLERS 
+FROM BEST_SELLER_QUALITY
+GROUP BY BENEFIT_TYPE
+ORDER BY SELLERS DESC;
+
+--Considering these metrics, there were only 5 users who had good assortement (with all 
+--other qualities being average), and 2 users who provided timely service, meaning
+--within this site, good assortment was most likely to improve sales for active users. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
