@@ -1,4 +1,4 @@
-## _Impact of Luxury Pricing Changes on Brand Perception (Gucci, 2019–2026)_
+## _Impact of Luxury Pricing Changes on Brand Attention and Perception (Gucci, 2019–2026)_
 **_Overview_**
 
 An R statistical analysis assessing how pricing shifts between 2019 and 2026 influenced public attention and brand perception for Gucci.
