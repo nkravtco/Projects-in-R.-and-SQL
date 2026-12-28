@@ -4,6 +4,8 @@ An exploratory SQL analysis examining user demographics and marketplace activity
 
 View SQLite Script | Kaggle Dataset (License: CC-BY-NC-SA 4.0)
 
+[Click for SQL Script](./Project%202/SQL%20Script) 
+
 ---
 
 **Key Questions & Findings**
