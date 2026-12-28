@@ -4,7 +4,7 @@ Welcome to my collection of project including: end-to-end data wrangling, statis
 **Languages: R, SQL Software: Alteryx.** 
 ## _Project Directory_
 
-| Project | Focus & Key Findings | Methods |
+| Project | Description & Code | Methods |
 | :--- | :--- | :--- |
-| **[Gucci Pricing Analysis]** | Assessed how pricing shifts (2019–2026) impacted public attention and brand perception. | Trend Analysis, `tidyverse`, `ggplot2` |
+| **[Gucci Pricing Analysis]** | Assessed how pricing shifts (2019–2026) impacted public attention and brand perception.  | Trend Analysis, `tidyverse`, `ggplot2` |
 | **[C2C E-commerce post-BREXIT analysis]** | Analysis of an 2020 dataset of an EU based C2C fashion e-commerce site in consideration of post-Brexit dynamics. | SQL |
