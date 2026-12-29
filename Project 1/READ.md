@@ -7,7 +7,7 @@ The research sought to address two markers within the luxury climate:
 * The discourse around the rise of prices for goods in the post-COVID period across the sector.
 * Gucci’s struggle with falling sales across categories in the past year.
 
-[Script in R](Project 1/Code in R.)
+[Script in R](Projects-inR.-and-SQL/.Project 1/.Code in R.)
 
 ---
 **_Research Design & Hypothesis_**
